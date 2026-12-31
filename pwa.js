@@ -16,7 +16,7 @@
     .pwa-install {
       display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
       border:0;border-radius:999px;padding:.55rem .9rem;background:var(--ac);
-      color:#fff;font:600 .78rem inherit;cursor:pointer;white-space:nowrap;
+      color:#fff;font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;
       box-shadow:0 3px 10px rgba(15,118,110,.18)
     }
     .pwa-install svg { width:17px;height:17px }
@@ -30,7 +30,7 @@
     .pwa-guide[hidden] { display:none }
     .pwa-guide h2 { font-size:1.1rem;margin:0 0 8px }
     .pwa-guide p { margin:0 0 14px;color:var(--mut);font-size:.9rem }
-    .pwa-guide button { border:0;border-radius:12px;padding:10px 16px;background:var(--ac);color:white;font:600 .9rem inherit }
+    .pwa-guide button { border:0;border-radius:12px;padding:10px 16px;background:var(--ac);color:white;font-family:inherit;font-size:.9rem;font-weight:600 }
     @media (max-width:860px) {
       body { padding-bottom:calc(var(--pwa-nav-height) + env(safe-area-inset-bottom,0px) + 18px) }
       header { top:0 }
@@ -180,6 +180,7 @@
 
   window.addEventListener("hashchange", updateNavigation);
   window.addEventListener("storage", updateNavigation);
+  document.addEventListener("change", () => setTimeout(updateNavigation, 0));
   document.addEventListener("click", () => setTimeout(updateNavigation, 0));
   updateNavigation();
 
